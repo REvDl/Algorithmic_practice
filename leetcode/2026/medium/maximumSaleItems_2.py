@@ -1,13 +1,11 @@
 from typing import List
-from collections import defaultdict
 
 
 class Solution:
     def maximumSaleItems(self, items: List[List[int]], budget: int) -> int:
-        MAX_VAL = max([item[0] for item in items])
-        n = len(items)
-        cnt = [0] * (MAX_VAL + 1)
         factors = [item[0] for item in items]
+        MAX_VAL = max(factors)
+        cnt = [0] * (MAX_VAL + 1)
         for factor in factors:
             cnt[factor] += 1
 
@@ -16,14 +14,10 @@ class Solution:
             for multiple in range(v, MAX_VAL + 1, v):
                 div_count[v] += cnt[multiple]
             div_count[v] -= 1
-
-        items_count = []
-        for item in items:
-            factor, price = item
-            items_count.append((price, div_count[factor]))
+        items_count = [(item[1], div_count[item[0]]) for item in items]
         res = 0
         items_count.sort()
-        min_price = min(items, key=lambda x: x[1])[1]
+        min_price = items_count[0][0]
         for item in items_count:
             price, count = item
             if count == 0:

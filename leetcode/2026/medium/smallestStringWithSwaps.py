@@ -21,14 +21,13 @@ class Solution:
             root = find(pair[0])
             groups[root].update(pair)
 
+        res = list(s)
         for group in groups.values():
-            start_s, end_s = min(group), max(group) + 1
-            group_idx = [i for i in range(start_s, end_s) if i in group]
-            group_s = "".join(sorted(s[i] for i in group_idx))
-            print(group_s, group_idx)
+            group_idx = sorted(group)
+            group_s = sorted(res[i] for i in group_idx)
             for g_idx, s_idx in enumerate(group_idx):
-                s = s[:s_idx] + group_s[g_idx] + s[s_idx + 1:]
-        return s
+                res[s_idx] = group_s[g_idx]
+        return "".join(res)
 
 obj = Solution()
 s = "dcab"

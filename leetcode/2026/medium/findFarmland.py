@@ -3,18 +3,16 @@
 class Solution:
     def findFarmland(self, land: list[list[int]]) -> list[list[int]]:
         n, m = len(land), len(land[0])
-        dp = [[[-1, -1] for _ in range(m)] for _ in range(n)]
         res = []
         for i in range(n):
             for j in range(m):
-                if land[i][j] == 1:
-                    dp[i][j] = [i, j]
-                    if i > 0 and dp[i - 1][j][0] != -1:
-                        dp[i][j][0] = dp[i - 1][j][0]
-                    if j > 0 and dp[i][j - 1][1] != -1:
-                        dp[i][j][1] = dp[i][j - 1][1]
-                    if (i == n - 1 or land[i + 1][j] == 0) and (j == m - 1 or land[i][j + 1] == 0):
-                        res.append([dp[i][j][0], dp[i][j][1], i, j])
+                if land[i][j] == 1 and (i == 0 or land[i - 1][j] == 0) and (j == 0 or land[i][j - 1] == 0):
+                    d, r = i, j
+                    while d != n - 1 and land[d + 1][j] != 0:
+                        d += 1
+                    while r != m - 1 and land[i][r + 1] != 0:
+                        r += 1
+                    res.append([i, j, d, r])
         return res
 
 

@@ -6,32 +6,29 @@ class Solution:
         res = []
         n = len(nums)
         curr_sub = []
-        curr_dist = 0
         for i in range(1, n):
             if nums[i] >= nums[i - 1]:
-                curr_dist = 0
                 curr_sub.append(nums[i - 1])
             else:
                 curr_sub.append(nums[i - 1])
-                res.append((curr_sub, curr_dist))
+                res.append(curr_sub)
                 curr_sub = []
-            curr_dist += 1
         curr_sub.append(nums[-1])
-        res.append((curr_sub, curr_dist))
+        res.append(curr_sub)
         ans = float('-inf')
         for i in range(1, len(res)):
             curr_res_sub = res[i]
             prev_res_sub = res[i - 1]
-            ans = max(len(prev_res_sub[0]), ans)
-            if len(prev_res_sub[0]) == 1 or len(curr_res_sub[0]) == 1:
-                ans = max(len(curr_res_sub[0]) + len(prev_res_sub[0]), ans)
+            ans = max(len(prev_res_sub), ans)
+            if len(prev_res_sub) == 1 or len(curr_res_sub) == 1:
+                ans = max(len(curr_res_sub) + len(prev_res_sub), ans)
             else:
-                if prev_res_sub[0][-1] <= curr_res_sub[0][0] or prev_res_sub[0][-2] <= curr_res_sub[0][0] or prev_res_sub[0][-1] <= curr_res_sub[0][1]:
-                    ans = max(len(curr_res_sub[0]) + len(prev_res_sub[0]), ans)
+                if prev_res_sub[-1] <= curr_res_sub[0] or prev_res_sub[-2] <= curr_res_sub[0] or prev_res_sub[-1] <= curr_res_sub[1]:
+                    ans = max(len(curr_res_sub) + len(prev_res_sub), ans)
                 else:
-                    ans = max(len(curr_res_sub[0]) + 1, len(prev_res_sub[0]) + 1, ans)
+                    ans = max(len(curr_res_sub) + 1, len(prev_res_sub) + 1, ans)
         if res:
-            ans = max(len(res[-1][0]), ans)
+            ans = max(len(res[-1]), ans)
         return ans
 
 obj = Solution()

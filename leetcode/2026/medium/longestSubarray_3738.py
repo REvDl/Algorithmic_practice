@@ -3,32 +3,23 @@ from typing import List
 
 class Solution:
     def longestSubarray(self, nums: List[int]) -> int:
-        res = []
         n = len(nums)
-        curr_sub = []
-        for i in range(1, n):
-            if nums[i] >= nums[i - 1]:
-                curr_sub.append(nums[i - 1])
-            else:
-                curr_sub.append(nums[i - 1])
-                res.append(curr_sub)
-                curr_sub = []
-        curr_sub.append(nums[-1])
-        res.append(curr_sub)
-        ans = float('-inf')
-        for i in range(1, len(res)):
-            curr_res_sub = res[i]
-            prev_res_sub = res[i - 1]
-            ans = max(len(prev_res_sub), ans)
-            if len(prev_res_sub) == 1 or len(curr_res_sub) == 1:
-                ans = max(len(curr_res_sub) + len(prev_res_sub), ans)
-            else:
-                if prev_res_sub[-1] <= curr_res_sub[0] or prev_res_sub[-2] <= curr_res_sub[0] or prev_res_sub[-1] <= curr_res_sub[1]:
-                    ans = max(len(curr_res_sub) + len(prev_res_sub), ans)
-                else:
-                    ans = max(len(curr_res_sub) + 1, len(prev_res_sub) + 1, ans)
-        if res:
-            ans = max(len(res[-1]), ans)
+        ans = 1
+        s1, e1 = -1, -1
+        s2 = 0
+        for i in range(1, n + 1):
+            if i == n or nums[i] < nums[i - 1]:
+                e2 = i - 1
+                len2 = e2 - s2 + 1
+                ans = max(ans, len2)
+                if s1 != -1:
+                    len1 = e1 - s1 + 1
+                    if len1 == 1 or len2 == 1 or nums[e1] <= nums[s2] or nums[e1 - 1] <= nums[s2] or nums[e1] <= nums[s2 + 1]:
+                        ans = max(ans, len1 + len2)
+                    else:
+                        ans = max(ans, len1 + 1, len2 + 1)
+                s1, e1 = s2, e2
+                s2 = i
         return ans
 
 obj = Solution()
